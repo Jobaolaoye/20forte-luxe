@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20FORTE LUXE — Men's Fashion Storefront</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel for luxury serif branding, Inter for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf9f7;
+      color: #111827;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+    .font-brand {
+      font-family: 'Cinzel', serif;
+    }
+    /* Custom scrollbar for cart drawer */
+    .cart-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .cart-scroll::-webkit-scrollbar-track {
+      background: #f5f5f4;
+    }
+    .cart-scroll::-webkit-scrollbar-thumb {
+      background: #d6d3d1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 1. Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-neutral-950/95 backdrop-blur-md text-white border-b border-amber-500/30 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- Circular 20F Monogram Logo -->
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-red-800 via-red-900 to-neutral-950 border-2 border-amber-400 flex items-center justify-center font-brand font-bold text-amber-300 text-xs sm:text-sm shadow-md group-hover:scale-105 transition">
+          20F
+        </div>
+        <div>
+          <h1 class="font-brand font-bold text-base sm:text-lg tracking-wider text-amber-400 leading-tight">
+            20FORTE LUXE
+          </h1>
+          <p class="text-[10px] sm:text-[11px] text-neutral-300 tracking-wide">
+            Men's Fashion • Formal | Casual | Classic
+          </p>
+        </div>
+      </a>
+
+      <!-- Cart Button with Live Badge -->
+      <button
+        type="button"
+        onclick="toggleCartDrawer(true)"
+        aria-label="Open Shopping Cart"
+        class="relative px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-neutral-950 font-bold text-xs sm:text-sm transition shadow-md flex items-center gap-1.5 cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span>Cart</span>
+        <span
+          id="header-cart-badge"
+          class="ml-0.5 min-w-[20px] h-5 px-1.5 rounded-full bg-neutral-950 text-amber-400 text-[11px] font-extrabold flex items-center justify-center"
+        >
+          0
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section class="relative bg-gradient-to-br from-neutral-950 via-red-950 to-neutral-900 text-white overflow-hidden">
+    <!-- Subtle decorative radial glow -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-red-700/20 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 py-10 sm:py-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div class="space-y-4 max-w-xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] sm:text-xs font-semibold tracking-wider uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          Built with Intention. Curated to Satisfy.
+        </span>
+
+        <h2 class="font-brand text-3xl sm:text-4xl lg:text-5xl font-bold tracking-wide leading-tight">
+          Your New Standard of <span class="text-amber-400">"Showing Up"!</span>
+        </h2>
+
+        <p class="text-neutral-200 text-sm sm:text-base leading-relaxed">
+          Browse our curated Formal, Casual, and Classic men's outfits. Pick your size, see your instant total, and send a complete order straight to our WhatsApp in one tap.
+        </p>
+
+        <!-- Key Benefits Pills -->
+        <div class="flex flex-wrap gap-2 pt-1 text-xs font-medium text-neutral-100">
+          <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm">✓ Pick Your Size</span>
+          <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm">✓ Instant Total</span>
+          <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm">✓ Direct WhatsApp Order</span>
+        </div>
+      </div>
+
+      <!-- Quick Info Card -->
+      <div class="bg-neutral-950/60 backdrop-blur-md border border-amber-400/35 rounded-2xl p-5 sm:p-6 w-full md:w-80 space-y-3 shrink-0 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <span class="text-amber-400 font-bold text-xs uppercase tracking-widest">Brand Desk</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">Open for Orders</span>
+        </div>
+        <div class="space-y-1">
+          <p class="text-sm text-white font-semibold flex items-center gap-2">
+            <span>📸</span> IG: <span class="text-amber-300">@temitope_20forteluxe</span>
+          </p>
+          <p class="text-xs text-neutral-300 leading-relaxed">
+            Fast dispatch &amp; nationwide delivery available. Every order is confirmed directly via WhatsApp for a seamless luxury experience.
+          </p>
+        </div>
+        <a
+          href="#catalog"
+          class="inline-flex items-center justify-center gap-2 w-full text-center mt-2 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-neutral-950 font-bold text-sm transition shadow-lg"
+        >
+          <span>Shop Collection</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 & 4. Main Catalog Section -->
+  <main id="catalog" class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 sm:py-12 space-y-8">
+
+    <!-- Category Filter Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-200 pb-5">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-red-900">20FORTE Collection</span>
+        <h3 class="font-brand text-2xl sm:text-3xl font-bold text-neutral-950 mt-0.5">Featured Pieces</h3>
+        <p class="text-xs sm:text-sm text-neutral-500 mt-1">Select your size, then tap "+ Add to Order"</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2" id="category-filters" role="tablist" aria-label="Product Categories">
+        <button type="button" onclick="setCategory('All')" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer bg-neutral-950 text-amber-400 shadow-sm">All</button>
+        <button type="button" onclick="setCategory('New Arrivals')" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer bg-neutral-200 text-neutral-700 hover:bg-neutral-300">New Arrivals</button>
+        <button type="button" onclick="setCategory('Formal')" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer bg-neutral-200 text-neutral-700 hover:bg-neutral-300">Formal</button>
+        <button type="button" onclick="setCategory('Casual')" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer bg-neutral-200 text-neutral-700 hover:bg-neutral-300">Casual</button>
+        <button type="button" onclick="setCategory('Classic')" class="cat-btn px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer bg-neutral-200 text-neutral-700 hover:bg-neutral-300">Classic</button>
+      </div>
+    </div>
+
+    <!-- Responsive Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated dynamically by JavaScript -->
+    </div>
+
+    <!-- 5. Brand Highlights Strip (Reviews, Policy, FAQs) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-8">
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm hover:border-amber-400/60 transition space-y-2">
+        <div class="w-9 h-9 rounded-xl bg-red-950 text-amber-400 flex items-center justify-center text-base font-bold">
+          ★
+        </div>
+        <h4 class="font-bold text-base text-neutral-950">Reviews</h4>
+        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+          "Clean fabric, sharp fitting, and fast delivery. Every piece feels intentional—definitely ordering again."
+        </p>
+        <p class="text-[11px] font-semibold text-red-900">— Verified Client</p>
+      </div>
+
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm hover:border-amber-400/60 transition space-y-2">
+        <div class="w-9 h-9 rounded-xl bg-red-950 text-amber-400 flex items-center justify-center text-base font-bold">
+          📜
+        </div>
+        <h4 class="font-bold text-base text-neutral-950">Policy</h4>
+        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+          Orders are confirmed upon payment via WhatsApp. Please verify your selected size before submitting your order.
+        </p>
+        <p class="text-[11px] font-semibold text-red-900">Nationwide Dispatch Available</p>
+      </div>
+
+      <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm hover:border-amber-400/60 transition space-y-2">
+        <div class="w-9 h-9 rounded-xl bg-red-950 text-amber-400 flex items-center justify-center text-base font-bold">
+          ?
+        </div>
+        <h4 class="font-bold text-base text-neutral-950">FAQs</h4>
+        <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+          Need help with sizing, styling, or bulk orders? Send your cart straight to WhatsApp and our desk will assist you right away.
+        </p>
+        <p class="text-[11px] font-semibold text-red-900">Quick WhatsApp Support</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification (for non-intrusive feedback) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-neutral-950 text-amber-300 border border-amber-500/40 shadow-2xl text-xs sm:text-sm font-semibold">
+    Added to order!
+  </div>
+
+  <!-- 6. Slide-Over Shopping Cart & WhatsApp Checkout Drawer -->
+  <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Shopping Cart Drawer"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 bg-neutral-950 text-white flex items-center justify-between border-b border-amber-500/30">
+      <div>
+        <h3 class="font-brand font-bold text-amber-400 text-base sm:text-lg tracking-wide">Your Order Bag</h3>
+        <p class="text-[11px] text-neutral-300">Complete details to send on WhatsApp</p>
+      </div>
+      <button
+        type="button"
+        onclick="toggleCartDrawer(false)"
+        class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition cursor-pointer"
+        aria-label="Close Cart"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto cart-scroll p-5 space-y-5">
+      <!-- Cart Items List -->
+      <div id="cart-items" class="space-y-3"></div>
+
+      <!-- Live Subtotal & Total -->
+      <div class="bg-neutral-50 border border-neutral-200 rounded-2xl p-4 space-y-2 text-sm">
+        <div class="flex justify-between text-neutral-600">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-semibold text-neutral-800">₦0</span>
+        </div>
+        <div class="flex justify-between text-neutral-500 text-xs">
+          <span>Delivery Fee</span>
+          <span>Confirmed on WhatsApp</span>
+        </div>
+        <div class="flex justify-between text-neutral-950 font-extrabold text-base pt-2 border-t border-dashed border-neutral-300">
+          <span>Total</span>
+          <span id="cart-total" class="text-red-900">₦0</span>
+        </div>
+      </div>
+
+      <!-- Customer Checkout Form -->
+      <form id="checkout-form" onsubmit="handleCheckout(event)" class="space-y-3.5">
+        <div>
+          <label for="cust-name" class="block text-xs font-bold text-neutral-700 mb-1">Full Name *</label>
+          <input
+            type="text"
+            id="cust-name"
+            required
+            placeholder="e.g. Chinedu Okafor"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition"
+          />
+        </div>
+        <div>
+          <label for="cust-phone" class="block text-xs font-bold text-neutral-700 mb-1">Phone Number *</label>
+          <input
+            type="tel"
+            id="cust-phone"
+            required
+            placeholder="e.g. 0803 123 4567"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition"
+          />
+        </div>
+        <div>
+          <label for="cust-address" class="block text-xs font-bold text-neutral-700 mb-1">Delivery Address / Location *</label>
+          <input
+            type="text"
+            id="cust-address"
+            required
+            placeholder="e.g. 15 Admiralty Way, Lekki / Osogbo"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition"
+          />
+        </div>
+
+        <button
+          type="submit"
+          id="checkout-btn"
+          disabled
+          class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-neutral-300 disabled:text-neutral-500 disabled:cursor-not-allowed text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+        >
+          <span>Send Order to WhatsApp</span>
+          <span>→</span>
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="bg-neutral-950 text-neutral-400 text-xs py-8 px-4 text-center border-t border-amber-500/25 mt-10 space-y-1.5">
+    <p class="font-brand text-amber-400 text-base tracking-wider font-bold">20FORTE LUXE</p>
+    <p class="text-neutral-300">Your New Standard of "Showing Up"!</p>
+    <p>Built with Intention. Curated to Satisfy. • © <span id="year"></span> 20FORTE LUXE</p>
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. WhatsApp Configuration
+    //    Format: Country code + number (no "+" or spaces)
+    // =========================================================
+    const OWNER_WHATSAPP = "2349066495702";
+
+    // =========================================================
+    // 2. Product Catalog Data (6 Men's Fashion Items)
+    // =========================================================
+    const PRODUCTS = [
+      {
+        id: "fl-1",
+        name: "Zebra Luxe Patterned Shirt",
+        category: "New Arrivals",
+        price: 25000,
+        badge: "Best Seller",
+        sizes: ["M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
+        description: "Bold statement patterned shirt tailored for clean evening outings and standout events."
+      },
+      {
+        id: "fl-2",
+        name: "Abstract Monochrome Shirt",
+        category: "Casual",
+        price: 22000,
+        badge: "Limited",
+        sizes: ["M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+        description: "Standout monochrome print crafted in a breathable cotton blend for effortless style."
+      },
+      {
+        id: "fl-3",
+        name: "Executive Classic White Shirt",
+        category: "Formal",
+        price: 28000,
+        badge: "Classic",
+        sizes: ["M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=800&q=80",
+        description: "Crisp structured collar designed for executive meetings, weddings, and formal occasions."
+      },
+      {
+        id: "fl-4",
+        name: "Signature Floral Statement Shirt",
+        category: "New Arrivals",
+        price: 26500,
+        badge: "Hot",
+        sizes: ["M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80",
+        description: "Premium tailored fit with luxury detailing—built with intention to turn heads."
+      },
+      {
+        id: "fl-5",
+        name: "Tailored Charcoal Trousers",
+        category: "Classic",
+        price: 30000,
+        badge: "Essential",
+        sizes: ["30", "32", "34", "36"],
+        image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80",
+        description: "Clean slim-tapered fit trousers that pair seamlessly with formal shirts or smart casual tops."
+      },
+      {
+        id: "fl-6",
+        name: "Royal Weekend Casual Set",
+        category: "Casual",
+        price: 38000,
+        badge: "Complete Set",
+        sizes: ["M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80",
+        description: "Coordinated smart-casual ensemble curated for brunches, lounges, and weekend celebrations."
+      }
+    ];
+
+    // State
+    let activeCategory = "All";
+    let selectedSizes = {};
+    let cart = [];
+
+    // Format Currency in Nigerian Naira
+    function formatNaira(amount) {
+      return "₦" + Number(amount).toLocaleString("en-NG");
+    }
+
+    // Show temporary toast notification
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2200);
+    }
+
+    // Filter Products by Category
+    function setCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        if (btn.textContent.trim() === category) {
+          btn.className = "cat-btn px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer bg-neutral-950 text-amber-400 shadow-sm";
+        } else {
+          btn.className = "cat-btn px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer bg-neutral-200 text-neutral-700 hover:bg-neutral-300";
+        }
+      });
+      renderProducts();
+    }
+
+    // Update Selected Size for a Product Card
+    function selectSize(productId, size) {
+      selectedSizes[productId] = size;
+      renderProducts();
+    }
+
+    // Render Product Grid
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const filtered = activeCategory === "All"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map((p) => {
+        const chosenSize = selectedSizes[p.id] || p.sizes[0];
+        selectedSizes[p.id] = chosenSize;
+
+        const sizeButtons = p.sizes.map((size) => `
+          <button
+            type="button"
+            onclick="selectSize('${p.id}', '${size}')"
+            class="px-2.5 py-1 text-xs font-bold rounded-lg border transition cursor-pointer ${
+              chosenSize === size
+                ? "bg-neutral-950 text-amber-400 border-neutral-950 shadow-sm"
+                : "bg-white text-neutral-700 border-neutral-300 hover:border-neutral-900"
+            }"
+          >
+            ${size}
+          </button>
+        `).join("");
+
+        return `
+          <article class="bg-white rounded-2xl border border-neutral-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+            <div class="relative h-64 sm:h-72 bg-neutral-100 overflow-hidden">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                onerror="this.src='https://placehold.co/600x700/171717/fbbf24?text=20FORTE+LUXE'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-gradient-to-r from-red-900 to-red-800 text-amber-300 text-[10px] font-bold uppercase tracking-wider shadow-md border border-amber-400/30">
+                ${p.badge}
+              </span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-red-900/80">${p.category}</div>
+                <h4 class="font-bold text-neutral-950 text-base sm:text-lg leading-snug">${p.name}</h4>
+                <p class="text-xs text-neutral-500 leading-relaxed">${p.description}</p>
+              </div>
+
+              <div class="space-y-3 pt-2 border-t border-neutral-100">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-lg font-extrabold text-neutral-950">${formatNaira(p.price)}</span>
+                  <div class="flex items-center gap-1" aria-label="Select size">
+                    ${sizeButtons}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="addToCart('${p.id}')"
+                  class="w-full py-2.5 rounded-xl bg-neutral-950 hover:bg-red-900 text-amber-400 font-bold text-xs sm:text-sm transition shadow-sm cursor-pointer"
+                >
+                  + Add to Order (${chosenSize})
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Add Item to Cart
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const size = selectedSizes[productId] || product.sizes[0];
+      const existing = cart.find((item) => item.id === productId && item.size === size);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          size,
+          qty: 1
+        });
+      }
+
+      renderCart();
+      showToast(`Added ${product.name} (${size})`);
+      toggleCartDrawer(true);
+    }
+
+    // Update Cart Item Quantity
+    function updateQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    }
+
+    // Render Cart Drawer & Header Badge
+    function renderCart() {
+      const badge = document.getElementById("header-cart-badge");
+      const list = document.getElementById("cart-items");
+      const subtotalEl = document.getElementById("cart-subtotal");
+      const totalEl = document.getElementById("cart-total");
+      const checkoutBtn = document.getElementById("checkout-btn");
+
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalAmount = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      badge.textContent = totalQty;
+      subtotalEl.textContent = formatNaira(totalAmount);
+      totalEl.textContent = formatNaira(totalAmount);
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 px-4 bg-neutral-50 border border-dashed border-neutral-300 rounded-2xl">
+            <p class="text-2xl mb-2">🛍️</p>
+            <p class="text-sm font-semibold text-neutral-800">Your order bag is empty</p>
+            <p class="text-xs text-neutral-500 mt-1">Select a size and add an outfit to get started.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-neutral-50 border border-neutral-200 rounded-xl p-3">
+          <div class="min-w-0">
+            <div class="font-bold text-sm text-neutral-950 truncate">${item.name}</div>
+            <div class="text-xs text-neutral-500 mt-0.5">
+              Size: <strong class="text-neutral-800">${item.size}</strong> • ${formatNaira(item.price)}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="updateQty(${idx}, -1)"
+              class="w-7 h-7 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-300 font-bold text-sm cursor-pointer"
+              aria-label="Decrease quantity"
+            >-</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button
+              type="button"
+              onclick="updateQty(${idx}, 1)"
+              class="w-7 h-7 rounded-lg bg-white hover:bg-neutral-100 border border-neutral-300 font-bold text-sm cursor-pointer"
+              aria-label="Increase quantity"
+            >+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Open / Close Slide-Over Cart Drawer
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById("cart-overlay");
+      const drawer = document.getElementById("cart-drawer");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    // Build Pre-Filled WhatsApp Message & Redirect
+    function handleCheckout(event) {
+      event.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+
+      const itemLines = cart
+        .map((i) => `• ${i.name} (Size: ${i.size}, x${i.qty}) - ${formatNaira(i.price * i.qty)}`)
+        .join("\n");
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const message =
+        `🛍️ *NEW 20FORTE LUXE ORDER*\n` +
+        `------------------------\n` +
+        `*Customer:* ${name}\n` +
+        `*Phone:* ${phone}\n` +
+        `*Address:* ${address}\n\n` +
+        `*Items Ordered:*\n${itemLines}\n\n` +
+        `*Total:* ${formatNaira(total)}\n` +
+        `------------------------\n` +
+        `Sent from 20FORTE LUXE storefront.`;
+
+      const url = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      try {
+        const opened = window.open(url, "_blank", "noopener,noreferrer");
+        if (!opened) {
+          window.location.href = url;
+        }
+      } catch (err) {
+        window.location.href = url;
+      }
+    }
+
+    // Initialize Storefront
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("year").textContent = new Date().getFullYear();
+      renderProducts();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
